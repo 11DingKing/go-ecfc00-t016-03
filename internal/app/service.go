@@ -203,7 +203,7 @@ func (s *Service) CreateEvidence(ctx context.Context, req CreateEvidenceRequest)
 		return nil, domain.ErrInspectionNotFound
 	}
 	if insp.CaseFileID != req.CaseFileID {
-		return nil, fmt.Errorf("%v: inspection does not belong to this case", domain.ErrEvidenceNotLinked)
+		return nil, fmt.Errorf("%w: inspection does not belong to this case", domain.ErrEvidenceNotLinked)
 	}
 
 	now := s.now()
